@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang='es'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<meta name='robots' content='noindex, nofollow'>
+<title>Denuncias Supereduc · Colegios Modelo Pionero</title>
+<link rel='preconnect' href='https://fonts.googleapis.com'>
+<link rel='preconnect' href='https://fonts.gstatic.com' crossorigin>
+<link rel='stylesheet' href='https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Libre+Caslon+Text&display=swap'>
+<style>
+:root{color-scheme:light dark;
+--font-anthropic-sans:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;--font-anthropic-serif:'Libre Caslon Text',Georgia,serif;
+--cds-font-size-caption:13px;--cds-font-size-body:15px;--cds-font-size-heading:19px;--cds-font-size-title:32px;--cds-font-weight-medium:600;
+--cds-gap-xs:4px;--cds-gap-sm:8px;--cds-gap-md:14px;--cds-gap-lg:22px;--cds-gap-xl:36px;--cds-pad-sm:8px;--cds-pad-md:12px;--cds-pad-lg:18px;--cds-radius:10px;
+--color-fg:#14161a;--color-fg-muted:#5b636b;--color-bg:#ffffff;--color-panel:#f4f7f8;--color-border-line:#dfe3e6;--color-ok:#1b7a43;--color-warn:#b35c00;--color-bad:#b42318;
+--cds-chart-muted:#c6d0d6;--cds-chart-grid:#e9edf0;--cds-chart-axis:#9aa5ad;--cds-chart-reference:#6b7780;--cds-text-secondary:#5b636b;
+--cds-surface-popover:#ffffff;--cds-border:#dfe3e6;--cds-shadow-popover:0 6px 24px rgba(0,0,0,.12);--serie-1:#0b5d63;--serie-2:#d9761c;--serie-3:#7a4fb0}
+@media (prefers-color-scheme: dark){:root{--color-fg:#e6eded;--color-fg-muted:#9db0b2;--color-bg:#0d1416;--color-panel:#132022;--color-border-line:#26363a;--color-ok:#5cc28a;--color-warn:#f0a040;--color-bad:#ff8f85;
+--cds-chart-muted:#34474c;--cds-chart-grid:#1c2a2d;--cds-chart-axis:#5a6d72;--cds-text-secondary:#9db0b2;--cds-surface-popover:#172426;--cds-border:#2a3b3f;--cds-shadow-popover:0 6px 24px rgba(0,0,0,.5);--serie-1:#4fb3b3;--serie-2:#f0a040;--serie-3:#b08ee0}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--color-bg);color:var(--color-fg);font:15px/1.5 var(--font-anthropic-sans)}
+.pagina{max-width:1180px;margin:0 auto;padding:28px max(4vw,16px) 40px}
+.dash-select{font:inherit;font-size:15px;color:var(--color-fg);background-color:var(--color-bg);border:1px solid var(--color-border-line);border-radius:8px;min-height:40px;padding:0 10px}
+.dash-skeleton{color:transparent!important;background:linear-gradient(90deg,var(--color-panel),var(--color-border-line),var(--color-panel));border-radius:6px;min-width:3ch;min-height:1em}
+.pie-mp{margin-top:var(--cds-gap-xl);padding-top:var(--cds-gap-md);border-top:1px solid var(--color-border-line);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.pie-mp p{margin:4px 0}.pie-mp a{color:inherit}
+</style>
+<style>
+.mp { color: var(--color-fg); }
+.mp-title { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); line-height: 1.2; margin: 0 0 var(--cds-gap-sm); }
+.mp-lede { font-size: var(--cds-font-size-body); line-height: 1.55; max-width: 62rem; margin: 0 0 var(--cds-gap-md); }
+.mp-lede b, .mp-num, .mp-kpi-value { font-variant-numeric: tabular-nums; }
+.mp-lede b { font-weight: var(--cds-font-weight-medium); }
+.mp-filters { display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm) var(--cds-gap-md); align-items: flex-end; margin: 0 0 var(--cds-gap-lg); }
+.mp-filters label, .mp-inline { display: flex; flex-direction: column; gap: 4px; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); min-width: 0; }
+.mp-filters .dash-select, .mp-inline .dash-select { max-width: 100%; }
+.mp-btn { font: inherit; font-size: var(--cds-font-size-caption); color: var(--color-fg); background-color: transparent; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: 6px 10px; cursor: pointer; }
+.mp-btn:hover { background-color: var(--color-panel); }
+.mp-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: var(--cds-gap-md); margin: 0 0 var(--cds-gap-lg); }
+.mp-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); min-width: 0; }
+.mp-kpi-label { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0 0 6px; }
+.mp-kpi-value { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); line-height: 1.1; }
+.mp-kpi-sub { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 6px 0 0; }
+.mp-of { font-family: var(--font-anthropic-sans); font-size: var(--cds-font-size-body); color: var(--color-fg-muted); }
+.mp-up { color: var(--color-warn); }
+.mp-down { color: var(--color-ok); }
+.mp-section { margin: var(--cds-gap-xl) 0 0; }
+.mp-h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0 0 4px; }
+.mp-h3 { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); margin: var(--cds-gap-lg) 0 var(--cds-gap-sm); }
+.mp-note { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0 0 var(--cds-gap-md); line-height: 1.45; }
+.mp-small { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 4px 0 0; line-height: 1.4; }
+.mp-chart { position: relative; min-height: 230px; }
+.mp-chart-auto { min-height: 120px; }
+.mp-mini { position: relative; min-height: 84px; }
+.mp-val { fill: var(--color-fg); font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; pointer-events: none; }
+.mp-xlab { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); pointer-events: none; }
+.mp-tip { position: absolute; pointer-events: none; z-index: 3; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: 6px; padding: 6px 8px; font-size: var(--cds-font-size-caption); color: var(--color-fg); max-width: 18rem; line-height: 1.4; }
+.mp-tip-sub { color: var(--cds-text-secondary); }
+.mp-table-wrap { overflow-x: auto; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); }
+.mp-table { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-body); }
+.mp-table th { text-align: left; font-size: var(--cds-font-size-caption); font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); padding: 8px 10px; border-bottom: 1px solid var(--color-border-line); white-space: nowrap; }
+.mp-table td { padding: 8px 10px; border-bottom: 1px solid var(--color-border-line); vertical-align: top; }
+.mp-table tbody tr:last-child td { border-bottom: 0; }
+.mp-table th.mp-num, .mp-table td.mp-num { text-align: right; white-space: nowrap; }
+.mp-click tbody tr { cursor: pointer; }
+.mp-click tbody tr:hover td, .mp-click tbody tr:focus td { background: var(--color-panel); }
+.mp-click tbody tr:focus { outline: none; }
+.mp-zero td { color: var(--color-fg-muted); }
+.mp-name { min-width: 13rem; }
+.mp-msg td { color: var(--color-fg-muted); text-align: center; padding: 16px; }
+.mp-ficha-nombre { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-heading); margin: 0; line-height: 1.25; }
+.mp-ficha-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: var(--cds-gap-md); margin: var(--cds-gap-lg) 0 0; }
+.mp-ficha-kpis > div { border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-md); min-width: 0; background: var(--color-bg); }
+.mp-inline { margin: 0 0 var(--cds-gap-md); max-width: 32rem; }
+.mp-bars { display: flex; flex-direction: column; gap: 10px; position: relative; }
+.mp-brow { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: center; }
+.mp-blabel { grid-column: 1 / -1; font-size: var(--cds-font-size-caption); line-height: 1.35; }
+.mp-btrack { height: 10px; background: var(--cds-chart-grid); border-radius: 0 4px 4px 0; overflow: hidden; }
+.mp-bfill { height: 100%; border-radius: 0 4px 4px 0; }
+.mp-bval { font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; min-width: 2.5rem; text-align: right; }
+.mp-trow { display: grid; grid-template-columns: 1fr auto; gap: 3px 10px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--color-border-line); }
+.mp-trow:last-of-type { border-bottom: 0; }
+.mp-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0 0 var(--cds-gap-sm); }
+.mp-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.mp-swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; background: var(--cds-chart-muted); }
+.mp-notes { margin: var(--cds-gap-xl) 0 0; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.mp-notes summary { cursor: pointer; color: var(--color-fg); font-size: var(--cds-font-size-body); }
+.mp-notes ul { padding-left: 1.2rem; line-height: 1.5; }
+.mp-notes li { margin: 4px 0; }
+@media print { .mp-btn { display: none; } }
+</style>
+</head>
+<body>
+<div class='pagina'>
+<div class='mp'>
+  <h1 class='mp-title' id='titulo'>Denuncias ante la Superintendencia de Educación en colegios Modelo Pionero</h1>
+  <p class='mp-lede' id='resumen-texto'><span class='mp-lede-datos'>En <span data-draw='anio-texto'>—</span>, los <b data-draw='lede-colegios' data-source='resumen' data-field='colegios' data-row='0'>—</b> colegios seleccionados recibieron <b data-draw='lede-denuncias' data-source='resumen' data-field='denuncias' data-row='0'>—</b> denuncias: <b data-draw='lede-tasa' data-source='resumen' data-field='tasa' data-row='0'>—</b> por cada 100 estudiantes.<span class='mp-cmp'> Respecto de <span data-draw='ref-texto'>—</span>: <b class='mp-cmp-val'><span data-draw='lede-cambio' data-source='resumen' data-field='cambio' data-row='0'>—</span><span class='mp-cmp-pct'> (<span data-draw='lede-cambio-pct' data-source='resumen' data-field='cambio_pct' data-row='0'>—</span>%)</span></b>.</span><span class='mp-conv'> El <b data-draw='lede-conv' data-source='resumen' data-field='pct_convivencia' data-row='0'>—</b>% fue por convivencia escolar.</span></span><span class='mp-lede-vacio' hidden>Ningún colegio cumple estos filtros.</span></p>
+
+  <div class='mp-filters' id='filtros'>
+    <label>Año
+      <select class='dash-select' id='f-anio' aria-label='Año'>
+        <option value='2026'>2026</option>
+        <option value='2025'>2025</option>
+        <option value='2024'>2024</option>
+        <option value='2023'>2023</option>
+        <option value='2022'>2022</option>
+      </select>
+    </label>
+    <label>Operación
+      <select class='dash-select' data-draw='f-operacion' aria-label='Operación' data-source='colegios'></select>
+    </label>
+    <label>Comuna
+      <select class='dash-select' data-draw='f-comuna' aria-label='Comuna' data-source='colegios'></select>
+    </label>
+    <label>Estado en el programa
+      <select class='dash-select' data-draw='f-estado' aria-label='Estado en el programa' data-source='colegios'></select>
+    </label>
+    <button type='button' class='mp-btn' id='f-limpiar'>Limpiar filtros</button>
+  </div>
+
+  <div class='mp-kpis' id='indicadores'>
+    <div class='mp-card' id='kpi-denuncias'>
+      <p class='mp-kpi-label'>Denuncias en <span data-draw='anio-texto'>—</span></p>
+      <div class='mp-kpi-value dash-skeleton' data-draw='k-denuncias' data-source='resumen' data-field='denuncias' data-row='0'>—</div>
+      <p class='mp-kpi-sub'><span class='mp-cmp'><span class='mp-cmp-val'><span data-draw='k-cambio' data-source='resumen' data-field='cambio' data-row='0'>—</span><span class='mp-cmp-pct'> (<span data-draw='k-cambio-pct' data-source='resumen' data-field='cambio_pct' data-row='0'>—</span>%)</span></span> frente a <span data-draw='ref-texto'>—</span></span><span class='mp-sin-cmp' hidden>Sin un año anterior para comparar</span></p>
+    </div>
+    <div class='mp-card' id='kpi-tasa'>
+      <p class='mp-kpi-label'>Por cada 100 estudiantes</p>
+      <div class='mp-kpi-value dash-skeleton' data-draw='k-tasa' data-source='resumen' data-field='tasa' data-row='0'>—</div>
+      <p class='mp-kpi-sub'>Sobre una matrícula de <span data-draw='k-matricula' data-source='resumen' data-field='matricula' data-row='0'>—</span> estudiantes</p>
+    </div>
+    <div class='mp-card' id='kpi-colegios'>
+      <p class='mp-kpi-label'>Colegios con al menos una denuncia</p>
+      <div class='mp-kpi-value'><span class='dash-skeleton' data-draw='k-con' data-source='resumen' data-field='colegios_con_denuncias' data-row='0'>—</span><span class='mp-of'> de <span data-draw='k-colegios' data-source='resumen' data-field='colegios' data-row='0'>—</span></span></div>
+      <p class='mp-kpi-sub'>Colegios seleccionados con filtros</p>
+    </div>
+    <div class='mp-card' id='kpi-fiscalizacion'>
+      <p class='mp-kpi-label'>Con fiscalización asociada</p>
+      <div class='mp-kpi-value dash-skeleton' data-draw='k-fis' data-source='resumen' data-field='fiscalizacion' data-row='0'>—</div>
+      <p class='mp-kpi-sub'><span data-draw='k-fis-pct' data-source='resumen' data-field='pct_fiscalizacion' data-row='0'>—</span>% de las denuncias · <span data-draw='k-tramite' data-source='resumen' data-field='en_tramite' data-row='0'>—</span> aún en trámite</p>
+    </div>
+  </div>
+
+  <section class='mp-section' id='por-anio'>
+    <h2 class='mp-h2'>Denuncias por año</h2>
+    <p class='mp-note'>Colegios seleccionados.<span class='mp-parcial'> * <span data-draw='anio-parcial'>—</span> llega hasta <span data-draw='mes-corte'>—</span>.</span> Toca una barra para cambiar de año.</p>
+    <div class='mp-chart dash-skeleton' data-draw='chart-anios' data-source='por_anio'></div>
+  </section>
+
+  <section class='mp-section' id='ranking'>
+    <h2 class='mp-h2'>Colegios según denuncias en <span data-draw='anio-texto'>—</span></h2>
+    <p class='mp-note'>Ordenados por número de denuncias y luego por tasa. La tasa usa la matrícula registrada en el Mapa SIMCE. Toca un colegio para ver su ficha.</p>
+    <div class='mp-table-wrap'>
+      <table class='mp-table mp-click' data-source='ranking' data-row-key='rbd' aria-label='Colegios según denuncias del año'>
+        <thead>
+          <tr>
+            <th data-field='colegio'>Colegio</th>
+            <th data-field='estado_programa'>Estado en el programa</th>
+            <th data-field='matricula' class='mp-num'>Matrícula</th>
+            <th data-field='denuncias' class='mp-num'>Denuncias</th>
+            <th data-field='tasa' class='mp-num'>Por cada 100</th>
+            <th data-field='tema_principal'>Tema más frecuente</th>
+            <th>2022–2026</th>
+          </tr>
+        </thead>
+        <tbody data-draw='tabla-ranking'></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class='mp-section' id='ficha'>
+    <h2 class='mp-h2'>Ficha del colegio</h2>
+    <p class='mp-note'>Elige un colegio aquí o tócalo en la tabla. Sin elección, se muestra el que tuvo más denuncias en el año.</p>
+    <label class='mp-inline'>Colegio
+      <select class='dash-select' data-draw='ficha-select' aria-label='Colegio de la ficha' data-source='colegios'></select>
+    </label>
+    <div class='mp-card'>
+      <p class='mp-ficha-nombre' data-draw='ficha-nombre' data-source='ficha' data-field='colegio' data-row='0'>—</p>
+      <p class='mp-small'>RBD <span data-draw='ficha-rbd' data-source='ficha' data-field='rbd' data-row='0'>—</span> · Matrícula <span data-draw='ficha-mat' data-source='ficha' data-field='matricula' data-row='0'>—</span> · <span data-draw='ficha-comuna' data-source='ficha' data-field='comuna' data-row='0'>—</span> · <span data-draw='ficha-op' data-source='ficha' data-field='operacion' data-row='0'>—</span> · <span data-draw='ficha-estado' data-source='ficha' data-field='estado_programa' data-row='0'>—</span></p>
+      <div class='mp-ficha-kpis'>
+        <div>
+          <div class='mp-kpi-value' data-draw='ficha-n' data-source='ficha' data-field='denuncias' data-row='0'>—</div>
+          <p class='mp-kpi-sub'>denuncias en <span data-draw='anio-texto'>—</span></p>
+        </div>
+        <div>
+          <div class='mp-kpi-value' data-draw='ficha-tasa' data-source='ficha' data-field='tasa' data-row='0'>—</div>
+          <p class='mp-kpi-sub'>denuncias por cada 100 estudiantes</p>
+        </div>
+        <div>
+          <div class='mp-mini' data-draw='ficha-anios' data-source='ficha_anios'></div>
+          <p class='mp-kpi-sub'>denuncias por año</p>
+        </div>
+      </div>
+      <p class='mp-small mp-ficha-vacio' hidden>Este colegio no registra denuncias en el año elegido.</p>
+      <div class='mp-ficha-con'>
+        <h3 class='mp-h3'>Denuncias por subtema</h3>
+        <div class='mp-bars' data-draw='ficha-subtemas' data-source='ficha_subtemas'></div>
+        <h3 class='mp-h3'>Detalle de las denuncias</h3>
+        <div class='mp-table-wrap'>
+          <table class='mp-table' data-source='ficha_detalle' data-row-key='id' aria-label='Denuncias del colegio en el año'>
+            <thead>
+              <tr>
+                <th data-field='fecha'>Ingreso</th>
+                <th data-field='subtema'>Subtema</th>
+                <th data-field='estado'>Estado</th>
+                <th data-field='fiscalizacion'>Fiscalización</th>
+                <th data-field='id'>N° de caso</th>
+              </tr>
+            </thead>
+            <tbody data-draw='ficha-detalle'></tbody>
+          </table>
+        </div>
+      </div>
+      <p class='mp-small'>Una denuncia no implica responsabilidad comprobada del establecimiento.</p>
+    </div>
+  </section>
+
+  <section class='mp-section' id='temas'>
+    <h2 class='mp-h2'>¿De qué tratan? Comparación con todo el país</h2>
+    <p class='mp-note'>Porcentaje de las denuncias de <span data-draw='anio-texto'>—</span> que cae en cada tema. Se muestran los temas con denuncias en los colegios seleccionados y los que pesan 4% o más en el país.</p>
+    <div class='mp-legend'><span><i class='mp-swatch mp-sw-0'></i>Colegios seleccionados</span><span><i class='mp-swatch mp-sw-1'></i>Todo el país</span></div>
+    <div class='mp-chart mp-chart-auto dash-skeleton' data-draw='chart-temas' data-source='temas'></div>
+  </section>
+
+  <details class='mp-notes' id='notas'>
+    <summary>Cómo leer estos datos</summary>
+    <ul>
+      <li><b>Fuente:</b> bases de denuncias de la Superintendencia de Educación (datos abiertos), de 2022 a 2026.<span class='mp-parcial'> La de <span data-draw='anio-parcial'>—</span> llega hasta <span data-draw='mes-corte'>—</span>.</span> La Superintendencia las actualiza cada trimestre.</li>
+      <li><b>Colegios:</b> los <span data-draw='n-colegios' data-source='resumen' data-field='total_colegios' data-row='0'>—</span> establecimientos con RBD del Mapa Pionero SIMCE. Quedan fuera 6 jardines JUNJI, que no tienen RBD, y 2 establecimientos sin RBD en el mapa (Liceo Nuevo Colina y Rinconada de Los Andes). La operación y el estado en el programa son los que registra el mapa.</li>
+      <li><b>Denuncias:</b> cada denuncia se cuenta una vez, en el año en que ingresó, con el ámbito, tema y subtema que le asignó la Superintendencia.</li>
+      <li><b>Por cada 100 estudiantes:</b> denuncias del año divididas por la matrícula registrada en el Mapa SIMCE, la misma para todos los años. En un año incompleto la tasa cubre solo los meses con datos.</li>
+      <li><b>Comparación:</b> cada año se compara con el anterior; un año incompleto se compara con los mismos meses del año anterior.</li>
+      <li><b>Fiscalización asociada:</b> la base vincula la denuncia con una fiscalización (columna FIS_ID). <b>En trámite:</b> denuncias sin fecha de término a la fecha de corte.</li>
+      <li>Una denuncia no implica responsabilidad comprobada del establecimiento.</li>
+    </ul>
+  </details>
+</div>
+
+<footer class='pie-mp'>
+  <p>Fuente: <a href='https://www.supereduc.cl/denuncias-ingresadas/'>Superintendencia de Educación, datos abiertos de denuncias</a> (bases 2022 a 2026, con corte al 30 de septiembre de 2026) y <a href='https://pablobyrt.github.io/Mapa_Pionero/'>Mapa Pionero SIMCE</a>. Actualizado el 3 de diciembre de 2026.</p>
+  <p>Una denuncia no implica responsabilidad comprobada del establecimiento.</p>
+</footer>
+</div>
+<script src='d3.min.js'></script>
+<script src='dash-shim.js'></script>
+<script src='mp-calc.js'></script>
+<script src='mp-ui.js'></script>
+</body>
+</html>
