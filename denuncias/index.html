@@ -128,7 +128,7 @@ body{margin:0;background:var(--color-bg);color:var(--color-fg);font:15px/1.5 var
     <div class='mp-card' id='kpi-tasa'>
       <p class='mp-kpi-label'>Por cada 100 estudiantes</p>
       <div class='mp-kpi-value dash-skeleton' data-draw='k-tasa' data-source='resumen' data-field='tasa' data-row='0'>—</div>
-      <p class='mp-kpi-sub'>Sobre una matrícula de <span data-draw='k-matricula' data-source='resumen' data-field='matricula' data-row='0'>—</span> estudiantes</p>
+      <p class='mp-kpi-sub'>Sobre una matrícula de <span data-draw='k-matricula' data-source='resumen' data-field='matricula' data-row='0'>—</span> estudiantes (<span data-draw='k-mat-fuente' data-source='resumen' data-field='fuente_matricula' data-row='0'>—</span>)</p>
     </div>
     <div class='mp-card' id='kpi-colegios'>
       <p class='mp-kpi-label'>Colegios con al menos una denuncia</p>
@@ -150,7 +150,7 @@ body{margin:0;background:var(--color-bg);color:var(--color-fg);font:15px/1.5 var
 
   <section class='mp-section' id='ranking'>
     <h2 class='mp-h2'>Colegios según denuncias en <span data-draw='anio-texto'>—</span></h2>
-    <p class='mp-note'>Ordenados por número de denuncias y luego por tasa. La tasa usa la matrícula registrada en el Mapa SIMCE. Toca un colegio para ver su ficha.</p>
+    <p class='mp-note'>Ordenados por número de denuncias y luego por tasa. La tasa usa la matrícula oficial del Mineduc de ese año. Toca un colegio para ver su ficha.</p>
     <div class='mp-table-wrap'>
       <table class='mp-table mp-click' data-source='ranking' data-row-key='rbd' aria-label='Colegios según denuncias del año'>
         <thead>
@@ -177,7 +177,7 @@ body{margin:0;background:var(--color-bg);color:var(--color-fg);font:15px/1.5 var
     </label>
     <div class='mp-card'>
       <p class='mp-ficha-nombre' data-draw='ficha-nombre' data-source='ficha' data-field='colegio' data-row='0'>—</p>
-      <p class='mp-small'>RBD <span data-draw='ficha-rbd' data-source='ficha' data-field='rbd' data-row='0'>—</span> · Matrícula <span data-draw='ficha-mat' data-source='ficha' data-field='matricula' data-row='0'>—</span> · <span data-draw='ficha-comuna' data-source='ficha' data-field='comuna' data-row='0'>—</span> · <span data-draw='ficha-op' data-source='ficha' data-field='operacion' data-row='0'>—</span> · <span data-draw='ficha-estado' data-source='ficha' data-field='estado_programa' data-row='0'>—</span></p>
+      <p class='mp-small'>RBD <span data-draw='ficha-rbd' data-source='ficha' data-field='rbd' data-row='0'>—</span> · Matrícula <span data-draw='anio-num'>—</span>: <span data-draw='ficha-mat' data-source='ficha' data-field='matricula' data-row='0'>—</span> · <span data-draw='ficha-comuna' data-source='ficha' data-field='comuna' data-row='0'>—</span> · <span data-draw='ficha-op' data-source='ficha' data-field='operacion' data-row='0'>—</span> · <span data-draw='ficha-estado' data-source='ficha' data-field='estado_programa' data-row='0'>—</span></p>
       <div class='mp-ficha-kpis'>
         <div>
           <div class='mp-kpi-value' data-draw='ficha-n' data-source='ficha' data-field='denuncias' data-row='0'>—</div>
@@ -226,19 +226,18 @@ body{margin:0;background:var(--color-bg);color:var(--color-fg);font:15px/1.5 var
   <details class='mp-notes' id='notas'>
     <summary>Cómo leer estos datos</summary>
     <ul>
-      <li><b>Fuente:</b> bases de denuncias de la Superintendencia de Educación (datos abiertos), de 2022 a 2026.<span class='mp-parcial'> La de <span data-draw='anio-parcial'>—</span> llega hasta <span data-draw='mes-corte'>—</span>.</span> La Superintendencia las actualiza cada trimestre.</li>
+      <li><b>Fuente:</b> bases de denuncias de la Superintendencia de Educación (datos abiertos), de 2022 a 2026, y matrícula oficial del Mineduc por establecimiento, con corte al 30 de abril de cada año.<span class='mp-parcial'> La de <span data-draw='anio-parcial'>—</span> llega hasta <span data-draw='mes-corte'>—</span>.</span> La Superintendencia las actualiza cada trimestre.</li>
       <li><b>Colegios:</b> los <span data-draw='n-colegios' data-source='resumen' data-field='total_colegios' data-row='0'>—</span> establecimientos con RBD del Mapa Pionero SIMCE. Quedan fuera 6 jardines JUNJI, que no tienen RBD, y 2 establecimientos sin RBD en el mapa (Liceo Nuevo Colina y Rinconada de Los Andes). La operación y el estado en el programa son los que registra el mapa.</li>
       <li><b>Denuncias:</b> cada denuncia se cuenta una vez, en el año en que ingresó, con el ámbito, tema y subtema que le asignó la Superintendencia.</li>
-      <li><b>Por cada 100 estudiantes:</b> denuncias del año divididas por la matrícula registrada en el Mapa SIMCE, la misma para todos los años. En un año incompleto la tasa cubre solo los meses con datos.</li>
+      <li><b>Por cada 100 estudiantes:</b> denuncias del año divididas por la matrícula oficial de ese mismo año. En un año incompleto la tasa cubre solo los meses con datos.</li>
       <li><b>Comparación:</b> cada año se compara con el anterior; un año incompleto se compara con los mismos meses del año anterior.</li>
       <li><b>Fiscalización asociada:</b> la base vincula la denuncia con una fiscalización (columna FIS_ID). <b>En trámite:</b> denuncias sin fecha de término a la fecha de corte.</li>
       <li>Una denuncia no implica responsabilidad comprobada del establecimiento.</li>
     </ul>
   </details>
 </div>
-
 <footer class='pie-mp'>
-  <p>Fuente: <a href='https://www.supereduc.cl/denuncias-ingresadas/'>Superintendencia de Educación, datos abiertos de denuncias</a> (bases 2022 a 2026, con corte al 30 de septiembre de 2026) y <a href='https://pablobyrt.github.io/Mapa_Pionero/'>Mapa Pionero SIMCE</a>. Actualizado el 3 de diciembre de 2026.</p>
+  <p>Fuente: <a href='https://www.supereduc.cl/denuncias-ingresadas/'>Superintendencia de Educación, datos abiertos de denuncias</a> (bases 2022 a 2026, con corte al 30 de septiembre de 2026), <a href='https://datosabiertos.mineduc.cl/resumen-de-matricula-por-establecimiento-educacional/'>matrícula oficial del Mineduc por establecimiento</a> (corte al 30 de abril de cada año) y <a href='https://pablobyrt.github.io/Mapa_Pionero/'>Mapa Pionero SIMCE</a>. Actualizado el 3 de diciembre de 2026.</p>
   <p>Una denuncia no implica responsabilidad comprobada del establecimiento.</p>
 </footer>
 </div>

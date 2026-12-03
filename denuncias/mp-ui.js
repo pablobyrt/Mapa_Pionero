@@ -82,6 +82,8 @@ mpTexto('k-cambio', 'resumen', mpNum('cambio', MP.signed));
 mpTexto('k-cambio-pct', 'resumen', mpNum('cambio_pct', MP.signed));
 mpTexto('k-tasa', 'resumen', mpNum('tasa', MP.fDec2));
 mpTexto('k-matricula', 'resumen', mpNum('matricula', MP.fInt));
+mpTexto('k-mat-fuente', 'resumen', (r) => r.fuente_matricula);
+mpTexto('anio-num', 'resumen', (r) => String(r.anio));
 mpTexto('k-con', 'resumen', mpNum('colegios_con_denuncias', MP.fInt));
 mpTexto('k-colegios', 'resumen', mpNum('colegios', MP.fInt));
 mpTexto('k-fis', 'resumen', mpNum('fiscalizacion', MP.fInt));

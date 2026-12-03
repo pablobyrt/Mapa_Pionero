@@ -1,7 +1,7 @@
 // Versión independiente del tablero: reemplaza el entorno de tableros de Claude con lo mínimo
 // para que mp-calc.js y mp-ui.js funcionen igual en GitHub Pages.
 (function () {
-  const DATOS = {denuncias: 'datos/denuncias.json', colegios: 'datos/colegios.json', nacional: 'datos/nacional.json'};
+  const DATOS = {denuncias: 'datos/denuncias.json', colegios: 'datos/colegios.json', nacional: 'datos/nacional.json', matricula: 'datos/matricula.json'};
   const DEFECTO = {anio: 2025, operacion: '', comuna: '', estado: '', rbd: ''};
   const datasets = {};
   const calcs = {};
